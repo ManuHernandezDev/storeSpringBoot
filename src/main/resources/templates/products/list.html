@@ -1,0 +1,38 @@
+<!DOCTYPE html> 
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="widht=device-widht, initial-scale=1.0">
+        <title>Lista de Productos</title>
+        <link rel="stylesheet" href="/css/style.css">
+    </head>
+
+    <body>
+        <h1>Lista de Productos</h1>
+        <a th:href="@{/store/products/new}"> Nuevo producto</a>
+        <hr>
+        <table border="1" cellpadding="5" cellspacing="0">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Description</th>
+                    <th>Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="p : ${products}">
+                    <td th:text="${p.name} ?: 'Without name'"></td>
+                    <td th:text="${p.description} ?: 'Without description'"></td>
+                    <td th:text="${p.price} ?: 'Without price'" ></td>
+                    <td>
+                        <a th:href="@{/store/products/{id}(id=${p.id})}">Ver</a> |
+                        <a th:href="@{/store/products/edit/{id}(id=${p.id})}">Editar</a> |
+                        <form th:action="@{/store/products/{id}/delete(id=${p.id})}" method="post" style="display:inline">
+                            <button type="submit" onclick="return confirm('¿Eliminar este producto?')">Eliminar</button>
+                        </form>    
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </body>
+</html>
